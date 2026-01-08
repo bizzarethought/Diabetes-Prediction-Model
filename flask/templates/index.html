@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Diabetes Risk Predictor - AI Health Assistant</title>
+  <link href='https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap' rel='stylesheet'>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+ <div class="container">
+	<h1><i class="fas fa-heartbeat"></i> Diabetes Risk Predictor</h1>
+	<p class="subtitle">AI-powered health assessment tool</p>
+
+    <form action="{{ url_for('predict')}}" method="post">
+        <div class="input-group">
+            <input type="number" step="1" name="Pregnancies" placeholder="Pregnancies (0-17)" required />
+        </div>
+        <div class="input-group">
+            <input type="number" step="0.1" name="Glucose" placeholder="Glucose (mg/dL)" required />
+        </div>
+        <div class="input-group">
+            <input type="number" step="0.1" name="BloodPressure" placeholder="Blood Pressure (mm Hg)" required />
+        </div>
+        <div class="input-group">
+            <input type="number" step="0.1" name="SkinThickness" placeholder="Skin Thickness (mm)" required />
+        </div>
+        <div class="input-group">
+            <input type="number" step="0.1" name="Insulin" placeholder="Insulin (μU/mL)" required />
+        </div>
+        <div class="input-group">
+            <input type="number" step="0.1" name="BMI" placeholder="BMI" required />
+        </div>
+        <div class="input-group">
+            <input type="number" step="0.001" name="DiabetesPedigreeFunction" placeholder="Pedigree Function" required />
+        </div>
+        <div class="input-group">
+            <input type="number" step="1" name="Age" placeholder="Age (years)" required />
+        </div>
+
+        <button type="submit" class="btn full-width">Analyze Health Data</button>
+    </form>
+
+   {% if prediction_text %}
+   <div class="result show {% if 'have Diabetes' in prediction_text %}positive{% else %}negative{% endif %}">
+       <div class="icon">{% if 'have Diabetes' in prediction_text %}<i class="fas fa-exclamation-triangle"></i>{% else %}<i class="fas fa-check-circle"></i>{% endif %}</div>
+       <strong>{{ prediction_text }}</strong>
+   </div>
+   {% endif %}
+
+   <div class="footer">
+       <p>Powered by Machine Learning | Accuracy: 76.62%</p>
+       <p><small><i class="fas fa-user-md"></i> Always consult with healthcare professionals for medical advice</small></p>
+   </div>
+ </div>
+
+</body>
+</html>
